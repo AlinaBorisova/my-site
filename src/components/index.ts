@@ -1,0 +1,9 @@
+export { Header } from './Header';
+export { Hero } from './Hero';
+export { SectionTitle } from './SectionTitle';
+export { SkillsSection } from './SkillsSection';
+export { ExperienceSection } from './ExperienceSection';
+export { ExperienceItem } from './ExperienceItem';
+export { ProjectsSection } from './ProjectsSection';
+export { ProjectCard } from './ProjectCard';
+export { ContactSection } from './ContactSection';
