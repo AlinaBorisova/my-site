@@ -1,16 +1,31 @@
-import type { Project } from '../data/projects';
+import { projectHasPreview, type Project } from '../data/projects';
 
 interface ProjectCardProps {
   project: Project;
+  onOpenPreview: (project: Project) => void;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  return (
-    <div className="group glass rounded-2xl overflow-hidden hover:border-primary/50 transition-all cursor-pointer">
+function cardShellClass(previewable: boolean) {
+  return [
+    'group glass rounded-2xl overflow-hidden hover:border-primary/50 transition-all block w-full text-left',
+    previewable ? 'cursor-pointer' : 'cursor-default',
+  ].join(' ');
+}
+
+const imageAreaClass =
+  'w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105';
+
+const titleClass =
+  'text-2xl font-bold mb-3 group-hover:text-primary transition-colors text-white';
+
+export function ProjectCard({ project, onOpenPreview }: ProjectCardProps) {
+  const previewable = projectHasPreview(project);
+  const content = (
+    <>
       <div className="aspect-video bg-slate-800 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60 z-10" />
         <div
-          className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+          className={imageAreaClass}
           style={{ backgroundImage: `url('${project.image}')` }}
         />
       </div>
@@ -25,11 +40,28 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           ))}
         </div>
-        <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors text-white">
-          {project.title}
-        </h3>
+        <h3 className={titleClass}>{project.title}</h3>
         <p className="text-slate-400 mb-6 text-sm leading-relaxed">{project.description}</p>
       </div>
-    </div>
+    </>
+  );
+
+  if (previewable) {
+    return (
+      <button
+        type="button"
+        className={cardShellClass(true)}
+        onClick={() => onOpenPreview(project)}
+        aria-label={`Открыть превью проекта ${project.title}`}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <article className={cardShellClass(false)} aria-label={project.title}>
+      {content}
+    </article>
   );
 }
