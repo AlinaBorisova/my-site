@@ -8,28 +8,37 @@ export interface ExperienceItem {
   highlight?: boolean;
 }
 
-export const experience: ExperienceItem[] =[
+export const experience: ExperienceItem[] = [
   {
     id: 'smart-conversion',
-    title: 'Frontend-разработчик (Product Engineer)',
+    title: 'Frontend-разработчик',
     company: 'Smart-Conversion',
-    period: 'Январь 2024 — Настоящее время',
+    period: 'Январь 2024 — настоящее время',
     highlight: true,
-    bullets:[
-      'Спроектировала легковесный embed-виджет «AI-продавец» на Core JS, Supabase и PostgreSQL (стриминг ответов LLM, обработка SSE и управление состоянием чата).',
-      'Разработала с нуля full-stack платформу на Next.js 15 (App Router) и Prisma, ускорив генерацию контента в отделе маркетинга в 5 раз.',
-      'Создавала клиентские SPA-приложения, разработала библиотеку переиспользуемых UI-компонентов и настроила интеграции через REST API (AmoCRM, Yandex.Maps).'
+    bullets: [
+      'Embed-виджет «AI-продавец» для сайтов клиентов: нативный JS, стриминг ответов LLM (SSE), Supabase и PostgreSQL, данные через n8n и webhooks.',
+      'Внутренняя платформа для маркетинга: Next.js 15, Prisma, NextAuth, Google AI API — сократила цикл еженедельных задач отдела с нескольких дней до одного.',
+      'Библиотека UI-компонентов и интеграции REST API: AmoCRM, Яндекс.Карты, CallTouch.',
     ],
   },
   {
-    id: 'freelance',
-    title: 'Frontend-разработчик (Проектная работа / Фриланс)',
-    company: 'Self-employed',
-    period: '2023 — 2024',
-    bullets:[
-      'Разработала клиентскую логику для личного кабинета участников всероссийской программы (нативный JavaScript, безопасная загрузка и валидация медиа).',
-      'Выполняла строгую Pixel Perfect верстку по макетам Figma, создавала сложные интерактивные анимации и оптимизировала Core Web Vitals.',
-      'Эффективно взаимодействовала в кросс-функциональных командах (дизайнеры, менеджеры, backend).'
+    id: 'more-than-trip',
+    title: 'Frontend-разработчик',
+    company: 'Проект «Больше, чем путешествие» · IT-Форум «Шерегеш»',
+    period: 'Сентябрь — декабрь 2024',
+    bullets: [
+      'Личный кабинет участников программы на нативном JavaScript: загрузка и отображение фото.',
+      'Совместная работа с командой (дизайнеры, менеджеры, backend). Стек: HTML5, SCSS, JavaScript.',
     ],
-  }
+  },
+  {
+    id: 'native-siberia',
+    title: 'Frontend-разработчик',
+    company: 'Проект «Метапоисковик Родная Сибирь» · IT-Форум «Шерегеш»',
+    period: 'Май — июнь 2023',
+    bullets: [
+      'Командная разработка под менторством экспертов из Сбера.',
+      'Вёрстка по макетам Figma (pixel perfect), анимации на CSS и JavaScript.',
+    ],
+  },
 ];
