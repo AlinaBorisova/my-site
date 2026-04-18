@@ -18,9 +18,8 @@ export function Hero() {
         <h1 className="text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6 text-white">
           Привет, я Алина Борисова. <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
-            Product-minded
-          </span>{' '}
-          Frontend-разработчик.
+            Frontend-разработчик.
+          </span>
         </h1>
         <p className="text-xl text-slate-400 leading-relaxed max-w-2xl">
           Создаю масштабируемые веб-приложения на React и Next.js, интегрирую AI-решения и
