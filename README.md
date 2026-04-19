@@ -45,6 +45,15 @@ src/
   main.tsx      # Точка входа
 ```
 
+## Видео кейсов (приватный Storage + signed URL)
+
+Кейс с `caseVideoStorage` в `src/data/projects.ts` запрашивает короткоживущие ссылки через Edge Function `sign-case-video`.
+
+1. В Supabase сделай бакет **private** (не public), файлы положи по тем же путям, что в `paths` (например `videos/shokurovaks.mp4` внутри бакета `videos`).
+2. Задеплой функцию: [Supabase CLI](https://supabase.com/docs/guides/functions) — `supabase functions deploy sign-case-video`.
+3. На hosted Supabase в функцию обычно уже подставляются `SUPABASE_URL` и `SUPABASE_SERVICE_ROLE_KEY`. Для локального `supabase functions serve` положи их в `supabase/.env.local` (значения из **Project Settings → API**).
+4. В корне проекта создай `.env` по образцу `.env.example`: `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY` (публичные, для вызова функции из браузера).
+
 ## Контент
 
 Основной контент редактируется в файлах:

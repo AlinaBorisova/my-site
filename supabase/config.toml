@@ -1,0 +1,5 @@
+# https://supabase.com/docs/guides/functions
+# Локально: supabase functions serve --env-file supabase/.env.local
+
+[functions.sign-case-video]
+verify_jwt = true

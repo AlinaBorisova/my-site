@@ -1,3 +1,10 @@
+/** Видео из приватного Storage: подписанные URL запрашиваются через Edge Function при открытии превью */
+export interface CaseVideoStorageRef {
+  bucket: string;
+  /** Пути внутри бакета, без ведущего «/», например shokurovaks.mp4 */
+  paths: string[];
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -6,13 +13,28 @@ export interface Project {
   image: string;
   /** Ссылка на живой сайт (превью в iframe), если есть */
   caseUrl?: string;
-  /** Если задано, в превью показывается видео вместо iframe */
-  caseVideo?: string;
+  /** Прямые URL видео (публичные ссылки), если не используется caseVideoStorage */
+  caseVideo?: string | string[];
+  /** Приватный бакет: короткоживущие signed URL через функцию sign-case-video */
+  caseVideoStorage?: CaseVideoStorageRef;
+}
+
+/** Прямые URL видео (без подписи), если заданы в caseVideo */
+export function projectCaseVideoSources(project: Project): string[] {
+  const v = project.caseVideo;
+  if (v === undefined || v === null) return [];
+  if (Array.isArray(v)) return v.filter((url) => url.length > 0);
+  return v.length > 0 ? [v] : [];
+}
+
+export function projectUsesSignedCaseVideo(project: Project): boolean {
+  return (project.caseVideoStorage?.paths?.length ?? 0) > 0;
 }
 
 /** Есть ли что показать в модальном превью (видео или сайт) */
 export function projectHasPreview(project: Project): boolean {
-  if (project.caseVideo) return true;
+  if (projectUsesSignedCaseVideo(project)) return true;
+  if (projectCaseVideoSources(project).length > 0) return true;
   const url = project.caseUrl;
   return typeof url === 'string' && url.length > 0 && url !== '#';
 }
@@ -42,7 +64,10 @@ export const projects: Project[] = [
     tags: ['Landing Page', 'Medical', 'UX/UI'],
     image: '/assets/images/shokurovaks-preview.png',
     caseUrl: 'https://shokurovaks.ru/',
-    caseVideo: '/assets/video/shokurovaks.mp4',
+    caseVideoStorage: {
+      bucket: 'videos',
+      paths: ['shokurovaks.mp4', 'shokurovaks.mov'],
+    },
   },
   {
     id: 'lc-potolok',

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SectionTitle } from './SectionTitle';
-import { projects, type Project } from '../data/projects';
+import { projects, type Project, projectCaseVideoSources } from '../data/projects';
+import { fetchCaseVideoSignedUrls } from '../lib/fetchCaseVideoSignedUrls';
 import { ProjectCard } from './ProjectCard';
 
 function videoMimeType(src: string): string {
@@ -12,6 +13,13 @@ function videoMimeType(src: string): string {
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [signedVideoSources, setSignedVideoSources] = useState<string[] | null>(null);
+  const [signedVideoError, setSignedVideoError] = useState<string | null>(null);
+
+  const storage = selectedProject?.caseVideoStorage;
+  const directVideoSources = selectedProject ? projectCaseVideoSources(selectedProject) : [];
+  const hasStorageVideo = (storage?.paths?.length ?? 0) > 0;
+  const hasDirectVideo = directVideoSources.length > 0;
 
   useEffect(() => {
     if (!selectedProject) {
@@ -33,6 +41,34 @@ export function ProjectsSection() {
       window.removeEventListener('keydown', onEsc);
     };
   }, [selectedProject]);
+
+  useEffect(() => {
+    if (!selectedProject || !storage?.paths?.length) {
+      setSignedVideoSources(null);
+      setSignedVideoError(null);
+      return;
+    }
+    let cancelled = false;
+    setSignedVideoSources(null);
+    setSignedVideoError(null);
+    fetchCaseVideoSignedUrls(storage.bucket, storage.paths)
+      .then((urls) => {
+        if (!cancelled) setSignedVideoSources(urls);
+      })
+      .catch((e: Error) => {
+        if (!cancelled) setSignedVideoError(e.message || 'Не удалось загрузить видео');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedProject?.id, storage?.bucket, storage?.paths]);
+
+  const activeVideoSources = hasStorageVideo
+    ? signedVideoSources ?? []
+    : directVideoSources;
+  const showSignedVideoLoading =
+    hasStorageVideo && !signedVideoError && (signedVideoSources === null || signedVideoSources.length === 0);
+  const expectsVideo = hasStorageVideo || hasDirectVideo;
 
   return (
     <>
@@ -78,18 +114,30 @@ export function ProjectsSection() {
               </button>
             </div>
 
-            <div className={`h-[70vh] ${selectedProject.caseVideo ? 'bg-black' : 'bg-white'}`}>
-              {selectedProject.caseVideo ? (
-                <video
-                  className="w-full h-full object-contain"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={selectedProject.image}
-                  aria-label={`Видео-превью: ${selectedProject.title}`}
-                >
-                  <source src={selectedProject.caseVideo} type={videoMimeType(selectedProject.caseVideo)} />
-                </video>
+            <div className={`h-[70vh] ${expectsVideo ? 'bg-black' : 'bg-white'}`}>
+              {expectsVideo ? (
+                signedVideoError ? (
+                  <div className="h-full flex items-center justify-center text-red-300/90 px-6 text-center text-sm">
+                    {signedVideoError}
+                  </div>
+                ) : showSignedVideoLoading ? (
+                  <div className="h-full flex items-center justify-center text-slate-400 text-sm">
+                    Загрузка видео…
+                  </div>
+                ) : activeVideoSources.length ? (
+                  <video
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={selectedProject.image}
+                    aria-label={`Видео-превью: ${selectedProject.title}`}
+                  >
+                    {activeVideoSources.map((src) => (
+                      <source key={src} src={src} type={videoMimeType(src)} />
+                    ))}
+                  </video>
+                ) : null
               ) : selectedProject.caseUrl ? (
                 <iframe
                   title={`Превью сайта ${selectedProject.title}`}
