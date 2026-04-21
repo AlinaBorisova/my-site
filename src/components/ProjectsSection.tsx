@@ -76,7 +76,7 @@ export function ProjectsSection() {
         <SectionTitle icon="rocket_launch" className="mb-12">
           Проекты
         </SectionTitle>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}

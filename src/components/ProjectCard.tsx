@@ -7,7 +7,7 @@ interface ProjectCardProps {
 
 function cardShellClass(previewable: boolean) {
   return [
-    'group glass rounded-2xl overflow-hidden hover:border-primary/50 transition-all block w-full text-left',
+    'group glass rounded-2xl overflow-hidden hover:border-primary/50 transition-all block w-full h-full min-h-0 flex flex-col text-left appearance-none font-inherit',
     previewable ? 'cursor-pointer' : 'cursor-default',
   ].join(' ');
 }
@@ -22,15 +22,15 @@ export function ProjectCard({ project, onOpenPreview }: ProjectCardProps) {
   const previewable = projectHasPreview(project);
   const content = (
     <>
-      <div className="aspect-video bg-slate-800 relative overflow-hidden">
+      <div className="aspect-video w-full shrink-0 bg-slate-800 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent opacity-60 z-10" />
         <div
           className={imageAreaClass}
           style={{ backgroundImage: `url('${project.image}')` }}
         />
       </div>
-      <div className="p-8 relative z-20">
-        <div className="flex gap-2 mb-4">
+      <div className="p-8 relative z-20 flex flex-col flex-1 min-h-0">
+        <div className="flex flex-wrap gap-2 mb-4">
           {project.tags.map((tag) => (
             <span
               key={tag}
@@ -41,7 +41,7 @@ export function ProjectCard({ project, onOpenPreview }: ProjectCardProps) {
           ))}
         </div>
         <h3 className={titleClass}>{project.title}</h3>
-        <p className="text-slate-400 mb-6 text-sm leading-relaxed">{project.description}</p>
+        <p className="text-slate-400 text-sm leading-relaxed flex-1">{project.description}</p>
       </div>
     </>
   );
