@@ -66,7 +66,7 @@ export const projects: Project[] = [
     caseUrl: 'https://shokurovaks.ru/',
     caseVideoStorage: {
       bucket: 'videos',
-      paths: ['shokurovaks.mp4', 'shokurovaks.mov'],
+      paths: ['shokurovaks.mp4'],
     },
   },
   {
