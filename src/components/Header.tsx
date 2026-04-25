@@ -21,7 +21,8 @@ export function Header() {
         </ul>
         <a
           href={resumeDownload.href}
-          download={resumeDownload.downloadFilename}
+          target="_blank"
+          rel="noopener noreferrer"
           className="bg-white text-black px-4 py-2 rounded-full text-sm font-bold hover:bg-slate-200 transition-all cursor-pointer"
         >
           {resumeDownload.label}

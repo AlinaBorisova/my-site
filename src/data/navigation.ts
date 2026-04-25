@@ -6,7 +6,7 @@ export const navLinks = [
 ] as const;
 
 export const resumeDownload = {
-  href: '/resume.pdf',
+  href: 'https://soupdokcxiakqijlpiej.supabase.co/storage/v1/object/public/public-files/resume/resume.pdf',
   downloadFilename: 'Alina_Borisova_Resume.pdf',
-  label: 'Скачать резюме',
+  label: 'Открыть резюме',
 } as const;

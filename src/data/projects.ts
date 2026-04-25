@@ -61,7 +61,7 @@ export const projects: Project[] = [
     title: 'Сайт пластического хирурга',
     description:
       'Промо-сайт с акцентом на премиальную подачу услуг, доверие через кейсы и удобный сценарий записи на консультацию.',
-    tags: ['Landing Page', 'Medical', 'UX/UI'],
+    tags: ['Vanilla JS', 'SCSS', 'Animations', 'Pixel Perfect'],
     image: '/assets/images/shokurovaks-preview.png',
     caseUrl: 'https://shokurovaks.ru/',
     caseVideoStorage: {
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     title: 'Luxury Ceiling — натяжные потолки',
     description:
       'Сайт производителя для монтажных компаний СПб: каталог полотен, прайс и заявки, акцент на производство и партнёрство B2B.',
-    tags: ['Landing Page', 'B2B', 'Manufacturing'],
+    tags: ['Vanilla JS', 'SCSS', 'Pixel Perfect'],
     image: '/assets/images/lc-potolok-preview.png',
     caseUrl: 'https://lc-potolok.ru/',
   },
