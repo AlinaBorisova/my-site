@@ -16,6 +16,7 @@ export const experience: ExperienceItem[] = [
     period: 'Январь 2024 — настоящее время',
     highlight: true,
     bullets: [
+      'Мультиплатформенные Mini Apps (VK / Telegram): приложение для B2B-лидогенерации на React 19 + TypeScript. Масштабируемая архитектура в одном репозитории — единая бизнес-логика, два независимых UI-слоя и две точки сборки (Vite multi-page). Нативные SDK (VK Bridge, TWA), передача данных через Webhooks в n8n.',
       'Embed-виджет «AI-продавец» для сайтов клиентов: нативный JS, стриминг ответов LLM (SSE), Supabase и PostgreSQL, данные через n8n и webhooks.',
       'Внутренняя платформа для маркетинга: Next.js 15, Prisma, NextAuth, Google AI API — сократила цикл еженедельных задач отдела с нескольких дней до одного.',
       'Библиотека UI-компонентов и интеграции REST API: AmoCRM, Яндекс.Карты, CallTouch.',
