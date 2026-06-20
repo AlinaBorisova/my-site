@@ -1,45 +1,20 @@
-/** Видео из приватного Storage: подписанные URL запрашиваются через Edge Function при открытии превью */
-export interface CaseVideoStorageRef {
-  bucket: string;
-  /** Пути внутри бакета, без ведущего «/», например shokurovaks.mp4 */
-  paths: string[];
-}
-
 export interface Project {
   id: string;
   title: string;
   description: string;
   tags: string[];
   image: string;
-  /** Ссылка на живой сайт (превью в iframe), если есть */
-  caseUrl?: string;
-  /** Прямые URL видео (публичные ссылки), если не используется caseVideoStorage */
-  caseVideo?: string | string[];
-  /** Приватный бакет: короткоживущие signed URL через функцию sign-case-video */
-  caseVideoStorage?: CaseVideoStorageRef;
-}
-
-/** Прямые URL видео (без подписи), если заданы в caseVideo */
-export function projectCaseVideoSources(project: Project): string[] {
-  const v = project.caseVideo;
-  if (v === undefined || v === null) return [];
-  if (Array.isArray(v)) return v.filter((url) => url.length > 0);
-  return v.length > 0 ? [v] : [];
-}
-
-export function projectUsesSignedCaseVideo(project: Project): boolean {
-  return (project.caseVideoStorage?.paths?.length ?? 0) > 0;
-}
-
-/** Есть ли что показать в модальном превью (видео или сайт) */
-export function projectHasPreview(project: Project): boolean {
-  if (projectUsesSignedCaseVideo(project)) return true;
-  if (projectCaseVideoSources(project).length > 0) return true;
-  const url = project.caseUrl;
-  return typeof url === 'string' && url.length > 0 && url !== '#';
 }
 
 export const projects: Project[] = [
+  {
+    id: 'mini-apps',
+    title: 'Мультиплатформенные Mini Apps (VK / Telegram)',
+    description:
+      'Приложение для B2B-лидогенерации на React 19 + TypeScript. Масштабируемая архитектура в одном репозитории: единая бизнес-логика, два независимых UI-слоя и две точки сборки (Vite multi-page). Нативные SDK (VK Bridge, TWA) и передача данных через Webhooks в n8n.',
+    tags: ['React 19', 'TypeScript', 'Vite', 'VK Bridge', 'TWA', 'n8n'],
+    image: '/assets/images/mini-app.png',
+  },
   {
     id: 'lead-widget',
     title: 'AI-виджет для лидогенерации',
@@ -63,11 +38,6 @@ export const projects: Project[] = [
       'Промо-сайт с акцентом на премиальную подачу услуг, доверие через кейсы и удобный сценарий записи на консультацию.',
     tags: ['Vanilla JS', 'SCSS', 'Animations', 'Pixel Perfect'],
     image: '/assets/images/shokurovaks-preview.png',
-    caseUrl: 'https://shokurovaks.ru/',
-    caseVideoStorage: {
-      bucket: 'videos',
-      paths: ['shokurovaks.mp4'],
-    },
   },
   {
     id: 'lc-potolok',
@@ -76,6 +46,5 @@ export const projects: Project[] = [
       'Сайт производителя для монтажных компаний СПб: каталог полотен, прайс и заявки, акцент на производство и партнёрство B2B.',
     tags: ['Vanilla JS', 'SCSS', 'Pixel Perfect'],
     image: '/assets/images/lc-potolok-preview.png',
-    caseUrl: 'https://lc-potolok.ru/',
   },
 ];
