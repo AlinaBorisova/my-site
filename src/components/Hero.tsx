@@ -5,16 +5,23 @@ const heroStyles = [
   'bg-transparent border border-border-subtle hover:bg-white/5 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all cursor-pointer',
 ] as const;
 
+function fadeUp(delayMs: number): React.CSSProperties {
+  return {
+    opacity: 0,
+    animation: `fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms forwards`,
+  };
+}
+
 export function Hero() {
   return (
     <section className="mb-24 flex flex-col items-start gap-8">
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-        <span className="w-2 h-2 bg-primary rounded-full pulse-dot"></span>
+      <div style={fadeUp(700)} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+        <span className="w-2 h-2 bg-primary rounded-full pulse-dot" />
         <span className="text-xs font-bold text-primary tracking-wide uppercase">
           Открыта к предложениям
         </span>
       </div>
-      <div className="max-w-4xl">
+      <div style={fadeUp(900)} className="max-w-4xl">
         <h1 className="text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6 text-white">
           Привет, я Алина Борисова. <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
@@ -26,7 +33,7 @@ export function Hero() {
           автоматизирую бизнес-процессы.
         </p>
       </div>
-      <div className="flex flex-wrap gap-4 mt-4">
+      <div style={fadeUp(1100)} className="flex flex-wrap gap-4 mt-4">
         {socialLinks.map((link, index) => (
           <a
             key={link.id}

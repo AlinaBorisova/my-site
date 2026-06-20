@@ -1,4 +1,5 @@
 export { Header } from './Header';
+export { PageLoader } from './PageLoader';
 export { Hero } from './Hero';
 export { SectionTitle } from './SectionTitle';
 export { SkillsSection } from './SkillsSection';
